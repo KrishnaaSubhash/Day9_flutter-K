@@ -1,6 +1,5 @@
-import 'package:day9appui/drivers_details_page.dart';
 import 'package:flutter/material.dart';
-
+import 'package:day9appui/drivers_details_page.dart';
 
 class DriverListPage extends StatelessWidget {
   const DriverListPage({super.key});
@@ -12,12 +11,13 @@ class DriverListPage extends StatelessWidget {
 
       appBar: AppBar(
         backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
         elevation: 0,
         titleSpacing: 0,
-        title: Row(
-          children: const [
+        title: const Row(
+          children: [
             SizedBox(width: 8),
-            Icon(Icons.drive_eta, color: Colors.blue),
+            Icon(Icons.drive_eta, color: Colors.indigo),
             SizedBox(width: 8),
             Text(
               "Drivers",
@@ -31,7 +31,6 @@ class DriverListPage extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-
             /// HEADER
             Container(
               padding: const EdgeInsets.all(16),
@@ -40,12 +39,10 @@ class DriverListPage extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Row(
-                mainAxisAlignment:
-                    MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Column(
-                    crossAxisAlignment:
-                        CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         "Drivers",
@@ -57,9 +54,7 @@ class DriverListPage extends StatelessWidget {
                       SizedBox(height: 4),
                       Text(
                         "View and manage drivers",
-                        style: TextStyle(
-                          color: Colors.grey,
-                        ),
+                        style: TextStyle(color: Colors.grey),
                       ),
                     ],
                   ),
@@ -81,8 +76,7 @@ class DriverListPage extends StatelessWidget {
                 filled: true,
                 fillColor: Colors.white,
                 border: OutlineInputBorder(
-                  borderRadius:
-                      BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(14),
                   borderSide: BorderSide.none,
                 ),
               ),
@@ -94,46 +88,40 @@ class DriverListPage extends StatelessWidget {
             Expanded(
               child: ListView(
                 children: const [
-
                   DriverTile(
                     name: "Rajesh Kumar",
-                    id: "DRV001",
-                    bus: "Bus 01",
+                    driverId: "DRV001",
+                    vehicleNo: "KL 07 AB 1234",
                     active: true,
                   ),
-
                   DriverTile(
                     name: "Anil Kumar",
-                    id: "DRV002",
-                    bus: "Bus 02",
+                    driverId: "DRV002",
+                    vehicleNo: "KL 07 AB 2345",
                     active: true,
                   ),
-
                   DriverTile(
                     name: "Suresh Babu",
-                    id: "DRV003",
-                    bus: "Bus 03",
+                    driverId: "DRV003",
+                    vehicleNo: "KL 07 AB 3456",
                     active: false,
                   ),
-
                   DriverTile(
                     name: "Manoj Kumar",
-                    id: "DRV004",
-                    bus: "Bus 04",
+                    driverId: "DRV004",
+                    vehicleNo: "KL 07 AB 4567",
                     active: true,
                   ),
-
                   DriverTile(
                     name: "Ramesh Das",
-                    id: "DRV005",
-                    bus: "Bus 05",
+                    driverId: "DRV005",
+                    vehicleNo: "KL 07 AB 5678",
                     active: true,
                   ),
-
                   DriverTile(
                     name: "Ajith Kumar",
-                    id: "DRV006",
-                    bus: "Bus 06",
+                    driverId: "DRV006",
+                    vehicleNo: "KL 07 AB 6789",
                     active: false,
                   ),
                 ],
@@ -148,15 +136,15 @@ class DriverListPage extends StatelessWidget {
 
 class DriverTile extends StatelessWidget {
   final String name;
-  final String id;
-  final String bus;
+  final String driverId;
+  final String vehicleNo;
   final bool active;
 
   const DriverTile({
     super.key,
     required this.name,
-    required this.id,
-    required this.bus,
+    required this.driverId,
+    required this.vehicleNo,
     required this.active,
   });
 
@@ -172,7 +160,7 @@ class DriverTile extends StatelessWidget {
         leading: CircleAvatar(
           backgroundColor: Colors.orange.shade100,
           child: const Icon(
-            Icons.person,
+            Icons.drive_eta,
             color: Colors.orange,
           ),
         ),
@@ -184,26 +172,11 @@ class DriverTile extends StatelessWidget {
           ),
         ),
 
-        subtitle: Text("$id • $bus"),
-
-        onTap: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => DriverDetailsPage(
-                name: name,
-                id: id,
-                bus: bus,
-                active: active,
-              ),
-            ),
-          );
-        },
+        subtitle: Text("$driverId • $vehicleNo"),
 
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-
             Container(
               padding: const EdgeInsets.symmetric(
                 horizontal: 10,
@@ -213,27 +186,34 @@ class DriverTile extends StatelessWidget {
                 color: active
                     ? Colors.green.shade100
                     : Colors.red.shade100,
-                borderRadius:
-                    BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
-                active
-                    ? "Active"
-                    : "Inactive",
+                active ? "Active" : "Inactive",
                 style: TextStyle(
-                  color: active
-                      ? Colors.green
-                      : Colors.red,
+                  color: active ? Colors.green : Colors.red,
                   fontWeight: FontWeight.bold,
                 ),
               ),
             ),
-
             const SizedBox(width: 8),
-
             const Icon(Icons.chevron_right),
           ],
         ),
+
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => DriverDetailsPage(
+                name: name,
+                driverId: driverId,
+                vehicleNo: vehicleNo,
+                active: active,
+              ),
+            ),
+          );
+        },
       ),
     );
   }

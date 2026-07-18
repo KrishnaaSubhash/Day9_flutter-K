@@ -1,6 +1,7 @@
 import 'package:day9appui/buslistpage.dart';
 import 'package:day9appui/driverslistpage.dart';
 import 'package:day9appui/facultylistpage.dart';
+import 'package:day9appui/profilepage.dart';
 import 'package:day9appui/studentlistpage.dart';
 import 'package:flutter/material.dart';
 
@@ -449,23 +450,37 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   //================ BOTTOM NAV =================
 
-  Widget _bottomNav() {
-    return BottomNavigationBar(
-      currentIndex: _currentIndex,
-      onTap: (index) {
+ Widget _bottomNav() {
+  return BottomNavigationBar(
+    currentIndex: _currentIndex,
+    onTap: (index) {
+      if (index == 2) {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const AdminProfilePage() ,
+          ),
+        );
+      } else {
         setState(() {
           _currentIndex = index;
         });
-      },
-      selectedItemColor: Colors.blue,
-      items: const [
-        BottomNavigationBarItem(icon: Icon(Icons.home), label: "Dashboard"),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.campaign),
-          label: "Announcements",
-        ),
-        BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
-      ],
-    );
-  }
-}
+      }
+    },
+    selectedItemColor: Colors.blue,
+    items: const [
+      BottomNavigationBarItem(
+        icon: Icon(Icons.home),
+        label: "Dashboard",
+      ),
+      BottomNavigationBarItem(
+        icon: Icon(Icons.campaign),
+        label: "Announcements",
+      ),
+      BottomNavigationBarItem(
+        icon: Icon(Icons.person),
+        label: "Profile",
+      ),
+    ],
+  );
+}}

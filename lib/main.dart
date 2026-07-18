@@ -23,7 +23,7 @@ class MyApp extends StatelessWidget {
         fontFamily: 'Roboto',
         scaffoldBackgroundColor: const Color(0xFFF5F7FB),
       ),
-      home: Demopage(),
+      home: DashboardScreen(),
     );
   }
 }
